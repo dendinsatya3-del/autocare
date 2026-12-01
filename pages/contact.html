@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="Hubungi AUTOCARE untuk pertanyaan dan layanan kendaraan. Temukan lokasi bengkel dan kanal media sosial resmi kami.">
+  <title>Contact — AUTOCARE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <section class="page-hero contact-hero">
+      <img src="https://images.unsplash.com/photo-1625047509168-a7026f36de04?auto=format&amp;fit=crop&amp;w=2000&amp;q=85" alt="Workshop otomotif AUTOCARE">
+      <div class="page-hero-shade"></div>
+      <div class="container page-hero-content" data-reveal>
+        <p class="eyebrow">WE'RE HERE TO HELP / 07</p>
+        <h1>Let's get you<br><em>back on the road.</em></h1>
+        <p>Hubungi kami untuk bertanya atau mulai merencanakan servis kendaraan Anda.</p>
+      </div>
+    </section>
+    <section class="section section-light">
+      <div class="container">
+        <div class="contact-cards">
+          <article data-reveal>
+            <i class="bi bi-whatsapp" aria-hidden="true"></i>
+            <span>QUICK CONVERSATION</span>
+            <h3>WHATSAPP</h3>
+            <p data-contact="phone">081326449682</p>
+            <a class="button button-dark" data-whatsapp-link href="#">CHAT NOW <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+          </article>
+          <article data-reveal>
+            <i class="bi bi-instagram" aria-hidden="true"></i>
+            <span>FOLLOW OUR JOURNEY</span>
+            <h3>INSTAGRAM</h3>
+            <p data-contact="instagramUsername">@autocare.services</p>
+            <a class="button button-dark" data-instagram-link href="#">FOLLOW US <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+          </article>
+          <article data-reveal>
+            <i class="bi bi-tiktok" aria-hidden="true"></i>
+            <span>FOLLOW OUR LATEST</span>
+            <h3>TIKTOK</h3>
+            <p data-contact="tiktokUsername">@autocare.services_</p>
+            <a class="button button-dark" data-tiktok-link href="#">FOLLOW US <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+          </article>
+          <article data-reveal>
+            <i class="bi bi-geo-alt" aria-hidden="true"></i>
+            <span>FIND OUR WORKSHOP</span>
+            <h3>LOCATION</h3>
+            <p data-contact="location">9VQF+X75, Cangkol, Kabupaten Sukoharjo, Jawa Tengah</p>
+            <a class="button button-dark" data-maps-link href="#">OPEN GOOGLE MAPS <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section contact-message-section">
+      <div class="container contact-layout">
+        <div data-reveal>
+          <p class="eyebrow">SEND A MESSAGE</p>
+          <h2>Tell us what<br><em>you need.</em></h2>
+          <p class="lead">Sampaikan pertanyaan atau kebutuhan Anda. Formulir ini akan menyiapkan pesan WhatsApp untuk dikirim.</p>
+          <div class="hours-card">
+            <span>OPERATING HOURS</span>
+            <p>Silakan konfirmasi jam operasional terbaru melalui WhatsApp.</p>
+            <small>Jam operasional dapat diperbarui di halaman ini setelah informasi resmi tersedia.</small>
+          </div>
+        </div>
+        <form id="contact-form" class="contact-form" data-reveal>
+          <label class="form-field"><span>Nama <b>*</b></span><input name="name" required placeholder="Nama Anda"></label>
+          <label class="form-field"><span>Email</span><input name="email" type="email" placeholder="email@contoh.com"></label>
+          <label class="form-field"><span>Subjek <b>*</b></span><input name="subject" required placeholder="Bagaimana kami dapat membantu?"></label>
+          <label class="form-field"><span>Pesan <b>*</b></span><textarea name="message" rows="5" required placeholder="Tuliskan pesan Anda"></textarea></label>
+          <button class="button button-red" type="submit">PREPARE WHATSAPP MESSAGE <i class="bi bi-arrow-up-right" aria-hidden="true"></i></button>
+          <p class="form-note" id="contact-form-note">Pesan akan dikirim melalui WhatsApp setelah Anda meninjau dan mengirimkannya.</p>
+        </form>
+      </div>
+    </section>
+    <section class="map-section">
+      <div class="container map-layout">
+        <div class="map-copy" data-reveal>
+          <p class="eyebrow eyebrow-dark">COME SAY HELLO</p>
+          <h2>Find your way<br><em>to AUTOCARE.</em></h2>
+          <p>Lokasi bengkel AUTOCARE: <span data-contact="location">9VQF+X75, Cangkol, Kabupaten Sukoharjo, Jawa Tengah</span>. Lihat lokasi kami langsung di Google Maps.</p>
+          <a class="text-link" data-maps-link href="#">GET DIRECTIONS <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+        </div>
+        <div class="map-panel" id="contact-map-panel" data-reveal>
+          <iframe
+            id="contact-map"
+            src="https://www.google.com/maps?q=-7.6101003%2C110.8732345&amp;z=17&amp;output=embed"
+            title="Google Maps lokasi bengkel AUTOCARE"
+            loading="lazy"
+            allowfullscreen
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="../js/config.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/script.js"></script>
+  <script src="../js/booking.js"></script>
+</body>
+</html>

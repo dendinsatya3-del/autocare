@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="Pilih beberapa layanan dan buat permintaan booking AUTOCARE melalui WhatsApp.">
+  <title>Booking — AUTOCARE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <section class="page-hero booking-hero">
+      <img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&amp;fit=crop&amp;w=2000&amp;q=85" alt="Teknisi membantu perawatan kendaraan">
+      <div class="page-hero-shade"></div>
+      <div class="container page-hero-content" data-reveal>
+        <p class="eyebrow">YOUR NEXT VISIT / 05</p>
+        <h1>Book with ease.<br><em>Drive with confidence.</em></h1>
+        <p>Ceritakan kebutuhan kendaraan Anda. Kami akan membantu mengatur kunjungan.</p>
+      </div>
+    </section>
+    <section class="section section-light booking-section">
+      <div class="container booking-layout">
+        <div class="booking-intro" data-reveal>
+          <p class="eyebrow eyebrow-dark">BOOK AN APPOINTMENT</p>
+          <h2>Mulai dari<br><em>percakapan.</em></h2>
+          <p class="lead">Lengkapi detail berikut agar tim AUTOCARE dapat memahami kebutuhan kendaraan Anda.</p>
+          <div class="booking-steps">
+            <div><span>01</span><p>Isi formulir booking</p></div>
+            <div><span>02</span><p>Tinjau ringkasan pesanan</p></div>
+            <div><span>03</span><p>Kirim melalui WhatsApp</p></div>
+          </div>
+          <div class="notice-box"><i class="bi bi-info-circle"></i><p>Booking dikirim melalui WhatsApp dan <strong>belum tersimpan di database</strong>. Jadwal dianggap terkonfirmasi setelah mendapat balasan dari AUTOCARE.</p></div>
+        </div>
+        <div class="booking-form-wrap" data-reveal>
+          <form id="booking-form" class="booking-form">
+            <div class="form-section-title"><span>01</span><h3>Informasi pelanggan</h3></div>
+            <div class="form-grid">
+              <label class="form-field"><span>Nama pelanggan <b>*</b></span><input name="name" autocomplete="name" required placeholder="Nama lengkap"></label>
+              <label class="form-field"><span>Nomor WhatsApp <b>*</b></span><input name="phone" type="tel" autocomplete="tel" required placeholder="08xxxxxxxxxx"></label>
+              <label class="form-field form-field-wide"><span>Email</span><input name="email" type="email" autocomplete="email" placeholder="nama@email.com"></label>
+            </div>
+
+            <div class="form-section-title"><span>02</span><h3>Informasi kendaraan</h3></div>
+            <div class="form-grid">
+              <label class="form-field"><span>Merek mobil <b>*</b></span><input name="make" required placeholder="Contoh: Toyota"></label>
+              <label class="form-field"><span>Model mobil <b>*</b></span><input name="model" required placeholder="Contoh: Avanza"></label>
+              <label class="form-field"><span>Tahun kendaraan</span><input name="year" type="number" min="1950" max="2099" placeholder="Contoh: 2021"></label>
+              <label class="form-field"><span>Nomor polisi</span><input name="plate" placeholder="Contoh: B 1234 ABC"></label>
+            </div>
+
+            <div class="form-section-title"><span>03</span><h3>Pilih layanan</h3></div>
+            <p class="booking-selection-hint">Pilih satu atau beberapa layanan. Estimasi harga dihitung berdasarkan harga mulai dari.</p>
+            <div class="booking-service-picker" id="booking-services"></div>
+            <p class="booking-service-error" id="booking-service-error" role="alert" hidden>Pilih setidaknya satu layanan untuk melanjutkan.</p>
+            <div class="selected-service-estimate" id="service-estimate" aria-live="polite">
+              <span>ESTIMASI LAYANAN</span>
+              <div class="booking-service-breakdown" id="booking-service-breakdown"></div>
+              <div class="booking-estimate-total"><strong>TOTAL ESTIMASI</strong><strong id="service-estimate-total">Rp0</strong></div>
+              <small id="service-estimate-note">Pilih layanan untuk melihat rincian estimasi. Biaya dapat berubah setelah pemeriksaan kendaraan.</small>
+            </div>
+
+            <div class="form-section-title"><span>04</span><h3>Jadwal & kebutuhan</h3></div>
+            <div class="form-grid">
+              <label class="form-field"><span>Tanggal booking <b>*</b></span><input name="date" type="date" required></label>
+              <label class="form-field"><span>Jam booking <b>*</b></span><select name="time" required><option value="">Pilih waktu</option><option>09:00</option><option>10:00</option><option>11:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option></select></label>
+            </div>
+            <label class="form-field"><span>Keluhan kendaraan <b>*</b></span><textarea name="concern" required rows="3" placeholder="Ceritakan gejala atau kebutuhan kendaraan Anda"></textarea></label>
+            <label class="form-field"><span>Catatan tambahan</span><textarea name="notes" rows="2" placeholder="Informasi lain yang perlu kami ketahui (opsional)"></textarea></label>
+            <button class="button button-red booking-submit" type="submit">REVIEW BOOKING <i class="bi bi-arrow-right"></i></button>
+          </form>
+
+          <section id="booking-summary" class="booking-summary" hidden aria-live="polite">
+            <div class="summary-head"><span>BOOKING SUMMARY</span><button type="button" class="summary-edit" id="edit-booking">EDIT BOOKING</button></div>
+            <h3>Periksa detail Anda.</h3>
+            <dl id="summary-details"></dl>
+            <h4 class="summary-services-title">DAFTAR LAYANAN</h4>
+            <div class="booking-summary-services" id="summary-services"></div>
+            <div class="booking-estimate-total summary-total"><strong>TOTAL ESTIMASI BIAYA</strong><strong id="summary-total">Rp0</strong></div>
+            <p class="booking-price-disclaimer"><strong>Harga merupakan estimasi mulai dari.</strong> Biaya akhir dapat berubah sesuai jenis dan kondisi kendaraan serta kebutuhan suku cadang.</p>
+            <p>Permintaan booking belum diterima sampai tim AUTOCARE mengonfirmasi ketersediaan jadwal melalui WhatsApp.</p>
+            <div class="summary-actions">
+              <button type="button" class="button summary-edit-button" id="edit-booking-bottom"><i class="bi bi-arrow-left"></i> EDIT BOOKING</button>
+              <a class="button button-red" id="send-booking" href="#" target="_blank" rel="noopener noreferrer">CONFIRM VIA WHATSAPP <i class="bi bi-whatsapp"></i></a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="../js/config.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/script.js"></script>
+  <script src="../js/booking.js"></script>
+</body>
+</html>

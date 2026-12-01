@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="Tinjau dan atur layanan AUTOCARE pilihan Anda.">
+  <title>My Service Cart — AUTOCARE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <section class="page-hero cart-hero">
+      <img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&amp;fit=crop&amp;w=2000&amp;q=85" alt="Teknisi AUTOCARE merawat kendaraan">
+      <div class="page-hero-shade"></div>
+      <div class="container page-hero-content" data-reveal>
+        <p class="eyebrow">YOUR SELECTED SERVICES / 08</p>
+        <h1>MY SERVICE<br><em>CART.</em></h1>
+        <p>Tinjau layanan pilihan Anda dan estimasi biaya sebelum melanjutkan booking.</p>
+      </div>
+    </section>
+    <section class="section section-light cart-section">
+      <div class="container">
+        <div class="cart-empty" id="cart-empty" hidden>
+          <div class="cart-empty-icon"><i class="bi bi-cart-x"></i></div>
+          <p class="eyebrow eyebrow-dark">NOTHING SELECTED YET</p>
+          <h2>Keranjang Anda<br><em>masih kosong.</em></h2>
+          <p>Pilih satu atau beberapa layanan untuk melihat estimasi biaya dan menyiapkan booking.</p>
+          <a class="button button-red" href="services.html">EXPLORE SERVICES <i class="bi bi-arrow-up-right"></i></a>
+        </div>
+        <div class="cart-layout" id="cart-layout" hidden>
+          <div class="cart-list-column">
+            <div class="cart-section-heading">
+              <div><p class="eyebrow eyebrow-dark">YOUR SELECTION</p><h2>Selected services.</h2></div>
+              <a class="text-link" href="services.html">CONTINUE SHOPPING <i class="bi bi-arrow-up-right"></i></a>
+            </div>
+            <div class="cart-items" id="cart-items" aria-live="polite"></div>
+          </div>
+          <aside class="cart-summary-card">
+            <p class="eyebrow eyebrow-dark">ORDER SUMMARY</p>
+            <h2>Biaya estimasi.</h2>
+            <div class="cart-total-line"><span>TOTAL ESTIMASI</span><strong id="cart-total">Rp0</strong></div>
+            <p class="cart-estimate-note">Harga merupakan harga mulai dari dan dapat berubah sesuai jenis serta kondisi kendaraan dan kebutuhan suku cadang.</p>
+            <a class="button button-red cart-proceed" id="cart-proceed" href="booking.html">PROCEED TO BOOKING <i class="bi bi-arrow-right"></i></a>
+            <p class="cart-confirmation-note"><i class="bi bi-info-circle"></i> Booking belum dikonfirmasi sampai tim AUTOCARE membalas melalui WhatsApp.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="../js/config.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/script.js"></script>
+</body>
+</html>
