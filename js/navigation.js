@@ -4,6 +4,7 @@
   const isPage = window.location.pathname.toLowerCase().includes("/pages/");
   const prefix = isPage ? "" : "pages/";
   const home = isPage ? "../index.html" : "index.html";
+  const logo = isPage ? "../images/logo/autocare-logo.png" : "images/logo/autocare-logo.png";
   const links = [
     ["Home", home, "index"],
     ["About", prefix + "about.html", "about"],
@@ -20,7 +21,7 @@
     header.innerHTML = `
       <nav class="site-nav" aria-label="Navigasi utama">
         <div class="nav-inner">
-          <a class="brand" href="${home}" aria-label="AUTOCARE beranda"><span class="brand-mark">A</span><span>AUTOCARE</span></a>
+          <a class="brand" href="${home}" aria-label="AUTOCARE beranda"><img class="brand-logo" src="${logo}" alt="AUTOCARE"></a>
           <div class="nav-links" id="primary-navigation">${links.map(([label, href, key]) => `<a href="${href}"${current === key ? ' class="active" aria-current="page"' : ""}>${label}</a>`).join("")}</div>
           <a class="nav-cart${current === "cart" ? " active" : ""}" href="${prefix}cart.html" aria-label="Keranjang layanan, 0 layanan"><i class="bi bi-cart3"></i><span>Cart</span><span class="nav-cart-count" id="cart-count" hidden>0</span></a>
           <a class="button button-red nav-booking" href="${prefix}booking.html">BOOKING NOW <i class="bi bi-arrow-up-right"></i></a>
@@ -35,7 +36,7 @@
       <div class="container">
         <div class="footer-main">
           <div class="footer-brand">
-            <a class="brand" href="${home}"><span class="brand-mark">A</span><span>AUTOCARE</span></a>
+            <a class="brand" href="${home}" aria-label="AUTOCARE beranda"><img class="brand-logo" src="${logo}" alt="AUTOCARE"></a>
             <p>Perawatan kendaraan dengan ketelitian, kualitas, dan kenyamanan pelanggan sebagai prioritas.</p>
             <div class="footer-socials"><a data-instagram-link href="#" aria-label="Instagram AUTOCARE"><i class="bi bi-instagram"></i></a><a data-tiktok-link href="#" aria-label="TikTok AUTOCARE"><i class="bi bi-tiktok"></i></a><a data-whatsapp-link href="#" aria-label="WhatsApp AUTOCARE"><i class="bi bi-whatsapp"></i></a></div>
           </div>

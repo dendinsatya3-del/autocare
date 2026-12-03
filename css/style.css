@@ -50,6 +50,7 @@ h2 em, h1 em { color: var(--red); font-style: normal; }
 .site-nav.is-scrolled { height: 72px; background: rgba(12,12,12,.98); }
 .nav-inner { display: flex; width: min(1380px, calc(100% - 64px)); height: 100%; align-items: center; justify-content: space-between; margin: auto; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-heading); font-size: 19px; font-weight: 800; letter-spacing: .11em; white-space: nowrap; }
+.brand-logo { display: block; width: 144px; height: 72px; object-fit: cover; }
 .brand-mark { display: grid; width: 32px; height: 32px; place-items: center; border: 1px solid var(--red); color: var(--red); font-size: 17px; font-style: italic; transform: skew(-9deg); }
 .brand span:last-child { transform: translateY(1px); }
 .nav-links { display: flex; height: 100%; align-items: center; gap: clamp(16px, 2.2vw, 34px); }
@@ -66,6 +67,7 @@ h2 em, h1 em { color: var(--red); font-style: normal; }
 .site-footer { padding: 76px 0 22px; background: #0b0b0b; color: #fff; }
 .footer-main { display: grid; grid-template-columns: 1.45fr 1fr 1fr 1fr; gap: 48px; padding-bottom: 56px; }
 .footer-brand .brand { margin-bottom: 20px; }
+.footer-brand .brand-logo { width: 120px; height: 60px; }
 .footer-brand p { max-width: 310px; color: #999; font-size: 12px; }
 .footer-col h3 { margin: 5px 0 22px; color: #fff; font-family: var(--font-heading); font-size: 10px; letter-spacing: .14em; }
 .footer-col a, .footer-col p { display: block; margin: 0 0 10px; color: #999; font-size: 12px; transition: color .2s; }
@@ -164,9 +166,12 @@ h2 em, h1 em { color: var(--red); font-style: normal; }
 .secondary-cta .cta-overlay { background: linear-gradient(90deg, rgba(5,5,5,.88), rgba(5,5,5,.25) 80%); }
 .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 22px; }
 .blog-card { display: block; color: var(--black); }
+.blog-card[hidden] { display: none; }
 .blog-card > img { height: 220px; margin-bottom: 16px; background: #ddd; }
 .blog-meta { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 11px; color: #888; font-family: var(--font-heading); font-size: 8px; font-weight: 600; letter-spacing: .1em; }
 .blog-card h3 { min-height: 54px; margin: 0 0 10px; font-size: 16px; line-height: 1.45; }
+.blog-card-summary { min-height: 58px; margin: 0 0 12px; color: #777; font-size: 11px; line-height: 1.75; }
+.blog-card-read-time { display: block; margin-bottom: 12px; color: #888; font-family: var(--font-heading); font-size: 8px; font-weight: 600; letter-spacing: .06em; }
 .blog-card .text-link { font-size: 8px; }
 .page-loader { position: fixed; z-index: 2000; inset: 0; display: grid; place-items: center; background: var(--black); transition: opacity .45s, visibility .45s; }
 .page-loader.is-hidden { opacity: 0; visibility: hidden; }

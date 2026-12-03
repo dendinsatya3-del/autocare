@@ -18,6 +18,20 @@
   updateNav();
   window.addEventListener("scroll", updateNav, { passive: true });
 
+  const homeArticleGrid = document.querySelector(".home-page .blog-grid");
+  if (homeArticleGrid) {
+    const cards = Array.from(homeArticleGrid.querySelectorAll(".blog-card"));
+    cards.sort((first, second) => {
+      const firstDate = Date.parse(first.querySelector("time[datetime]")?.dateTime || "");
+      const secondDate = Date.parse(second.querySelector("time[datetime]")?.dateTime || "");
+      return secondDate - firstDate;
+    });
+    cards.forEach((card, index) => {
+      card.hidden = index >= 3;
+      homeArticleGrid.appendChild(card);
+    });
+  }
+
   if (toggle && navLinks) {
     toggle.addEventListener("click", () => {
       const open = toggle.getAttribute("aria-expanded") !== "true";
