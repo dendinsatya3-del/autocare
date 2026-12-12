@@ -63,9 +63,9 @@
     <section class="section contact-message-section">
       <div class="container contact-layout">
         <div data-reveal>
-          <p class="eyebrow">SEND A MESSAGE</p>
-          <h2>Tell us what<br><em>you need.</em></h2>
-          <p class="lead">Sampaikan pertanyaan atau kebutuhan Anda. Formulir ini akan menyiapkan pesan WhatsApp untuk dikirim.</p>
+          <p class="eyebrow">CUSTOMER FEEDBACK</p>
+          <h2>Suara Anda,<br><em>Perbaikan Kami.</em></h2>
+          <p class="lead">Kami menghargai setiap masukan dari pelanggan. Sampaikan kritik dan saran Anda untuk membantu kami meningkatkan kualitas pelayanan AutoCare.</p>
           <div class="hours-card">
             <span>OPERATING HOURS</span>
             <p>Silakan konfirmasi jam operasional terbaru melalui WhatsApp.</p>
@@ -73,12 +73,50 @@
           </div>
         </div>
         <form id="contact-form" class="contact-form" data-reveal>
-          <label class="form-field"><span>Nama <b>*</b></span><input name="name" required placeholder="Nama Anda"></label>
-          <label class="form-field"><span>Email</span><input name="email" type="email" placeholder="email@contoh.com"></label>
-          <label class="form-field"><span>Subjek <b>*</b></span><input name="subject" required placeholder="Bagaimana kami dapat membantu?"></label>
-          <label class="form-field"><span>Pesan <b>*</b></span><textarea name="message" rows="5" required placeholder="Tuliskan pesan Anda"></textarea></label>
-          <button class="button button-red" type="submit">PREPARE WHATSAPP MESSAGE <i class="bi bi-arrow-up-right" aria-hidden="true"></i></button>
-          <p class="form-note" id="contact-form-note">Pesan akan dikirim melalui WhatsApp setelah Anda meninjau dan mengirimkannya.</p>
+          <div class="form-grid">
+            <label class="form-field"><span>Nama <b>*</b></span><input name="name" autocomplete="name" required placeholder="Masukkan nama Anda"></label>
+            <label class="form-field"><span>Email</span><input name="email" type="email" autocomplete="email" placeholder="nama@email.com"></label>
+          </div>
+
+          <fieldset class="feedback-fieldset">
+            <legend>Jenis Layanan yang Dikritik <b>*</b></legend>
+            <p class="fieldset-help">Pilih satu atau lebih layanan.</p>
+            <div class="feedback-service-grid" id="feedback-service-grid"></div>
+            <label class="feedback-option feedback-other-option">
+              <input type="checkbox" name="services" value="Layanan Lainnya" data-toggle-detail="service-other-detail">
+              <span>Layanan Lainnya</span>
+            </label>
+            <label class="form-field feedback-detail" id="service-other-detail" hidden>
+              <span>Nama layanan lainnya <b>*</b></span>
+              <input name="serviceOtherDetail" placeholder="Tuliskan layanan yang ingin dikritik">
+            </label>
+            <p class="field-error" id="service-error" role="alert"></p>
+          </fieldset>
+
+          <fieldset class="feedback-fieldset">
+            <legend>Apa yang Ingin Anda Kritik? <b>*</b></legend>
+            <p class="fieldset-help">Pilih satu atau beberapa kategori.</p>
+            <div class="feedback-category-grid">
+              <label class="feedback-option"><input type="checkbox" name="categories" value="Pelayanan terlalu lama"><span>Pelayanan terlalu lama</span></label>
+              <label class="feedback-option"><input type="checkbox" name="categories" value="Respons karyawan kurang cepat"><span>Respons karyawan kurang cepat</span></label>
+              <label class="feedback-option"><input type="checkbox" name="categories" value="Komunikasi atau penjelasan kurang jelas"><span>Komunikasi atau penjelasan kurang jelas</span></label>
+              <label class="feedback-option"><input type="checkbox" name="categories" value="Hasil pengerjaan kurang memuaskan"><span>Hasil pengerjaan kurang memuaskan</span></label>
+              <label class="feedback-option"><input type="checkbox" name="categories" value="Biaya atau harga kurang transparan"><span>Biaya atau harga kurang transparan</span></label>
+              <label class="feedback-option"><input type="checkbox" name="categories" value="Jadwal booking tidak sesuai"><span>Jadwal booking tidak sesuai</span></label>
+              <label class="feedback-option"><input type="checkbox" name="categories" value="Kebersihan dan kerapian kurang baik"><span>Kebersihan dan kerapian kurang baik</span></label>
+              <label class="feedback-option"><input type="checkbox" name="categories" value="Fasilitas ruang tunggu kurang nyaman"><span>Fasilitas ruang tunggu kurang nyaman</span></label>
+              <label class="feedback-option feedback-other-option"><input type="checkbox" name="categories" value="Lainnya" data-toggle-detail="category-other-detail"><span>Lainnya</span></label>
+            </div>
+            <label class="form-field feedback-detail" id="category-other-detail" hidden>
+              <span>Jelaskan kategori kritik lainnya <b>*</b></span>
+              <input name="categoryOtherDetail" placeholder="Tuliskan kategori kritik Anda">
+            </label>
+            <p class="field-error" id="category-error" role="alert"></p>
+          </fieldset>
+
+          <label class="form-field"><span>Kritik dan Saran Anda <b>*</b></span><textarea name="feedback" rows="7" required placeholder="Ceritakan pengalaman, kritik, atau saran Anda kepada AutoCare..."></textarea></label>
+          <button class="button button-red" type="submit">Kirim Kritik dan Saran <i class="bi bi-whatsapp" aria-hidden="true"></i></button>
+          <p class="form-note" id="contact-form-note">Formulir akan diteruskan melalui WhatsApp. Anda dapat meninjau dan mengirim pesan sebelum diteruskan.</p>
         </form>
       </div>
     </section>

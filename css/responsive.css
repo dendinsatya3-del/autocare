@@ -48,6 +48,7 @@
   .cart-item-image { width: 112px; height: 105px; }
   .contact-cards { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
   .contact-cards article { padding: 20px; }
+  .feedback-service-grid, .feedback-category-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .featured-article { grid-template-columns: 1fr; gap: 30px; }
   .featured-image { height: 360px; }
   .journal-grid { grid-template-columns: repeat(2,1fr); }
@@ -139,6 +140,11 @@
   .booking-summary { padding: 20px 16px; }
   .contact-cards { grid-template-columns: 1fr; }
   .contact-cards article { padding: 24px; }
+  .feedback-service-grid, .feedback-category-grid { gap: 8px; }
+  .feedback-service-card span { padding: 9px 34px 9px 9px; font-size: 9px; }
+  .feedback-service-card::after { top: 8px; right: 8px; width: 23px; height: 23px; }
+  .feedback-option { padding: 9px 9px 9px 36px; }
+  .feedback-option::before { left: 9px; }
   #contact-map { height: 360px; }
   .featured-image { height: 260px; }
   .featured-article { padding: 17px; }

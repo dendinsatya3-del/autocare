@@ -294,24 +294,125 @@
 
   const contactForm = document.getElementById("contact-form");
   if (contactForm) {
+    const serviceGrid = document.getElementById("feedback-service-grid");
+    const services = window.AUTOCARE_SERVICES;
+
+    const setOptionState = (option) => {
+      const input = option.querySelector("input[type='checkbox']");
+      option.classList.toggle("is-selected", input.checked);
+    };
+
+    const toggleDetail = (input) => {
+      const detail = document.getElementById(input.dataset.toggleDetail);
+      if (!detail) return;
+      detail.hidden = !input.checked;
+      const detailInput = detail.querySelector("input");
+      detailInput.required = input.checked;
+      if (!input.checked) detailInput.value = "";
+    };
+
+    if (serviceGrid && Array.isArray(services)) {
+      services.forEach((service) => {
+        const option = document.createElement("label");
+        option.className = "feedback-service-card";
+        option.innerHTML = `
+          <img src="../${service.image}" alt="${service.imageAlt}" loading="lazy" decoding="async">
+          <span>${service.name}</span>
+          <input type="checkbox" name="services" value="${service.name}">
+        `;
+        option.querySelector("input").addEventListener("change", () => setOptionState(option));
+        serviceGrid.appendChild(option);
+      });
+    } else if (serviceGrid) {
+      console.error("AUTOCARE service data is unavailable. Check that config.js loads before script.js.");
+    }
+
+    contactForm.querySelectorAll(".feedback-option").forEach((option) => {
+      const input = option.querySelector("input[type='checkbox']");
+      input.addEventListener("change", () => {
+        setOptionState(option);
+        if (input.dataset.toggleDetail) toggleDetail(input);
+      });
+    });
+
+    contactForm.querySelectorAll("input[type='checkbox']").forEach((input) => {
+      input.addEventListener("change", () => {
+        input.setCustomValidity("");
+        const groupFirst = contactForm.querySelector(`input[name="${input.name}"]`);
+        if (groupFirst) groupFirst.setCustomValidity("");
+        const error = input.name === "services"
+          ? document.getElementById("service-error")
+          : document.getElementById("category-error");
+        if (error) error.textContent = "";
+      });
+    });
+
+    contactForm.querySelectorAll("[required]").forEach((input) => {
+      input.addEventListener("input", () => input.setCustomValidity(""));
+    });
+
     contactForm.addEventListener("submit", (event) => {
       event.preventDefault();
       if (!contactForm.reportValidity()) return;
+      const requiredTextInput = Array.from(contactForm.querySelectorAll("[required]"))
+        .find((input) => input.type !== "checkbox" && input.value.trim() === "");
+      if (requiredTextInput) {
+        requiredTextInput.setCustomValidity("Kolom ini wajib diisi.");
+        contactForm.reportValidity();
+        return;
+      }
       const data = new FormData(contactForm);
+      const selectedServices = data.getAll("services");
+      const selectedCategories = data.getAll("categories");
+      const serviceFirst = contactForm.querySelector("input[name='services']");
+      const categoryFirst = contactForm.querySelector("input[name='categories']");
+
+      if (selectedServices.length === 0) {
+        document.getElementById("service-error").textContent = "Pilih minimal satu jenis layanan.";
+        serviceFirst.setCustomValidity("Pilih minimal satu jenis layanan.");
+        contactForm.reportValidity();
+        return;
+      }
+      serviceFirst.setCustomValidity("");
+
+      if (selectedCategories.length === 0) {
+        document.getElementById("category-error").textContent = "Pilih minimal satu kategori kritik.";
+        categoryFirst.setCustomValidity("Pilih minimal satu kategori kritik.");
+        contactForm.reportValidity();
+        return;
+      }
+      categoryFirst.setCustomValidity("");
+
+      const serviceLines = selectedServices.map((service) => {
+        if (service === "Layanan Lainnya") return `- ${service}: ${data.get("serviceOtherDetail")}`;
+        return `- ${service}`;
+      });
+      const categoryLines = selectedCategories.map((category) => {
+        if (category === "Lainnya") return `- ${category}: ${data.get("categoryOtherDetail")}`;
+        return `- ${category}`;
+      });
       const message = [
-        "Halo AUTOCARE, saya ingin menghubungi Anda.",
+        "KRITIK DAN SARAN PELANGGAN AUTOCARE",
+        "",
         `Nama: ${data.get("name")}`,
         `Email: ${data.get("email") || "-"}`,
-        `Subjek: ${data.get("subject")}`,
-        `Pesan: ${data.get("message")}`
+        "",
+        "Jenis Layanan:",
+        serviceLines.join("\n"),
+        "",
+        "Kategori Kritik:",
+        categoryLines.join("\n"),
+        "",
+        "Detail Kritik dan Saran:",
+        data.get("feedback")
       ].join("\n");
       const config = window.AUTOCARE_CONFIG;
       if (!config) {
-        document.getElementById("contact-form-note").textContent = "Konfigurasi kontak belum tersedia. Silakan coba kembali.";
+        document.getElementById("contact-form-note").textContent = "Konfigurasi WhatsApp AUTOCARE belum tersedia. Silakan muat ulang halaman.";
         return;
       }
       window.open(`https://wa.me/${config.whatsapp}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
-      document.getElementById("contact-form-note").textContent = "WhatsApp terbuka dengan pesan Anda. Tinjau lalu kirim pesan untuk menghubungi AUTOCARE.";
+      document.getElementById("contact-form-note").textContent = "WhatsApp terbuka dengan pesan Anda. Tinjau lalu kirim pesan untuk menghubungi AutoCare.";
     });
   }
 })();
